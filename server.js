@@ -70,6 +70,7 @@ function group(results) {
   for (const r of results || []) {
     const md = r.material_data || {};
     if (md.rating_mpaa === "rx" || r.camrip) continue;
+    if ((md.all_genres || md.genres || []).some((g) => /для взрослых/i.test(g))) continue;
     const key = String(r.shikimori_id || md.shikimori_id || r.title);
     const variant = { id: r.translation?.id, title: r.translation?.title || "Озвучка", link: r.link, seasons: r.seasons };
     if (map.has(key)) { map.get(key).variants.push(variant); continue; }
@@ -77,7 +78,7 @@ function group(results) {
       key, sid: r.shikimori_id || md.shikimori_id || null,
       title: md.anime_title || md.title || r.title,
       poster: md.poster_url || md.anime_poster_url || "",
-      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind || (r.type === "foreign-serial" ? "drama" : r.type === "foreign-movie" ? "dramamovie" : ""), status: md.anime_status, kid: r.id, kp: r.kinopoisk_id || md.kinopoisk_id || "", imdb: r.imdb_id || md.imdb_id || "", orig: r.title_orig || "",
+      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind || (r.type === "foreign-serial" ? "drama" : /movie$|^multi-part/.test(r.type || "") ? "dramamovie" : ""), status: md.anime_status, kid: r.id, kp: r.kinopoisk_id || md.kinopoisk_id || "", imdb: r.imdb_id || md.imdb_id || "", orig: r.title_orig || "",
       rating: md.shikimori_rating || md.kinopoisk_rating || md.imdb_rating || "",
       genres: md.anime_genres || md.genres || [],
       year: r.year, quality: r.quality, description: md.anime_description || md.description || "",
@@ -97,9 +98,11 @@ app.get("/api/kodik/list", async (req, res) => {
     const q = req.query;
     const d = await kodik("list", {
       ...LIST, sort: q.sort || "shikimori_rating", limit: Math.min(+q.limit || 24, 100), year: q.year, next: q.next,
-      ...(q.drama
-        ? { types: "foreign-serial,foreign-movie", has_field: "mdl_id" }
-        : { anime_genres: q.genre, anime_status: q.status, anime_kind: q.kind }),
+      ...(q.movies
+        ? { types: "foreign-movie,russian-movie,multi-part-film", genres: q.genre }
+        : q.drama
+          ? { types: "foreign-serial,foreign-movie", has_field: "mdl_id" }
+          : { anime_genres: q.genre, anime_status: q.status, anime_kind: q.kind }),
     });
     let next = null;
     try { next = d.next_page ? new URL(d.next_page).searchParams.get("next") : null; } catch {}
@@ -108,7 +111,7 @@ app.get("/api/kodik/list", async (req, res) => {
 });
 
 app.get("/api/kodik/search", wrap(async (q) => {
-  const p = { types: q.drama ? "foreign-serial,foreign-movie" : "anime,anime-serial", with_episodes: "true", limit: 50 };
+  const p = { types: q.movies ? "foreign-movie,russian-movie,multi-part-film" : q.drama ? "foreign-serial,foreign-movie" : "anime,anime-serial", with_episodes: "true", limit: 50 };
   if (q.id) { p.id = q.id; delete p.types; } else if (q.shikimori_id) p.shikimori_id = q.shikimori_id; else p.title = q.title || "";
   const d = await kodik("search", p);
   return group(d.results);
