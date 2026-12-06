@@ -7,12 +7,12 @@
 <meta name="description" content="{{DESC}}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{CANON}}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="NoiseAnime"><meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Astra Play"><meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESC}}"><meta property="og:url" content="{{CANON}}"><meta property="og:image" content="{{OGIMG}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07090d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=3"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=4"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4">
 {{VERIFY}}
 <script type="application/ld+json">{{JSONLD}}</script>
 <!-- Yandex.Metrika counter -->
@@ -71,7 +71,7 @@ main:focus{outline:none}
 .top{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .top .container{display:flex;align-items:center;gap:12px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.4px;white-space:nowrap;cursor:pointer}
-.brand img{width:42px;height:42px;object-fit:contain}.brand b{color:var(--acct)}
+.brand img{height:36px;width:auto;object-fit:contain;background:#07090d;border-radius:10px;padding:4px 6px}.brand b{color:var(--acct)}
 .nav{display:flex;gap:4px;margin-left:8px}
 .nl{border:0;background:none;padding:9px 9px;border-radius:10px;color:var(--muted);font-weight:700;cursor:pointer}
 .nl:hover{background:var(--card2);color:var(--text)}.nl.active{background:var(--accsoft);color:var(--acct)}
@@ -168,11 +168,11 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 <noscript>{{NOSCRIPT}}</noscript>
 <noscript><div><img src="https://mc.yandex.ru/watch/114838588" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <header class="top"><div class="container">
-  <a class="brand" href="/" id="brand"><img src="/assets/logo.png?v=3" alt="NoiseAnime" width="42" height="42"><span>Noise<b>Anime</b></span></a>
+  <a class="brand" href="/" id="brand"><img src="/assets/logo.png?v=4" alt="Astra Play" width="59" height="36"><span>Astra <b>Play</b></span></a>
   <nav class="nav" aria-label="Разделы">
     <button class="nl active" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button class="nl" data-v="drama"><svg class="i"><use href="#i-film"/></svg>Дорамы</button><button class="nl" data-v="movies"><svg class="i"><use href="#i-clap"/></svg>Фильмы</button>
   </nav>
-  <div class="sw"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Поиск…" aria-label="Поиск аниме" enterkeyhint="search" autocomplete="off"><div class="sdrop" id="sdrop"></div></div>
+  <div class="sw"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Поиск…" aria-label="Поиск по всему каталогу: аниме, фильмы, дорамы, сериалы" enterkeyhint="search" autocomplete="off"><div class="sdrop" id="sdrop"></div></div>
   <a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> <span>@Noise288</span></a>
   <button class="btn" id="loginBtn" style="display:none"></button>
   <button class="ib" id="favNav" data-v="fav" aria-label="Избранное"><svg class="i"><use href="#i-star"/></svg></button>
@@ -202,10 +202,10 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 
 <main id="main" tabindex="-1">
 <div id="home"><div class="container">
-  <h1 class="sr">NoiseAnime — смотреть аниме онлайн бесплатно</h1>
+  <h1 class="sr">Astra Play — смотреть аниме, фильмы и дорамы онлайн</h1>
   <section class="hero" id="hero">
     <img class="hbg" id="hbg" alt="" style="opacity:0"><div class="hshade"></div>
-    <div class="hbody"><span class="tag" id="htag">NoiseAnime</span><div class="hh" id="hh">Смотри любимое аниме онлайн</div><div class="hmeta" id="hm"></div><div class="chips" id="hc"></div><p class="hdesc" id="hd">В лучшем качестве, с русской озвучкой и новыми сериями каждый день.</p>
+    <div class="hbody"><span class="tag" id="htag">Astra Play</span><div class="hh" id="hh">Смотри любимое кино и аниме онлайн</div><div class="hmeta" id="hm"></div><div class="chips" id="hc"></div><p class="hdesc" id="hd">В лучшем качестве, с русской озвучкой и новыми сериями каждый день.</p>
     <div class="hbtns"><button class="btn p" id="hw"><svg class="i"><use href="#i-play"/></svg> Смотреть</button><button class="btn g" id="hi">Подробнее</button></div></div>
     <div class="hthumbs" id="ht"></div>
   </section>
@@ -215,7 +215,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 <div id="list" class="panel"><div class="container">
   <div class="sh" style="margin-top:22px"><h1 id="lt">Каталог</h1></div>
   <div class="chips" id="ftabs" style="display:none;margin-bottom:16px"><button class="chip" data-v="fav">Избранное</button><button class="chip" data-v="hist">История</button></div>
-  <div class="fbar" id="fb"><select class="sel" id="ss"><option value="shikimori_rating">По рейтингу</option><option value="updated_at">Недавно обновлены</option><option value="year">По году выхода</option></select><select class="sel" id="ys"><option value="">Все годы</option></select><select class="sel" id="ks"><option value="">Все типы</option><option value="tv,tv13,tv24,tv48">Сериалы</option><option value="movie">Фильмы</option><option value="ova">OVA</option><option value="ona">ONA</option><option value="special">Спешлы</option></select><select class="sel" id="st"><option value="">Любой статус</option><option value="ongoing">Онгоинги</option><option value="released">Вышедшие</option><option value="anons">Анонсы</option></select><div class="scroller" id="gc"></div></div>
+  <div class="fbar" id="fb"><select class="sel" id="ss"><option value="shikimori_rating">По рейтингу</option><option value="updated_at">Недавно обновлены</option><option value="year">Сначала новые</option><option value="year_asc">Сначала старые</option></select><select class="sel" id="ys"><option value="">Все годы</option></select><select class="sel" id="ks"><option value="">Все типы</option><option value="tv,tv13,tv24,tv48">Сериалы</option><option value="movie">Фильмы</option><option value="ova">OVA</option><option value="ona">ONA</option><option value="special">Спешлы</option></select><select class="sel" id="st"><option value="">Любой статус</option><option value="ongoing">Онгоинги</option><option value="released">Вышедшие</option><option value="anons">Анонсы</option></select><div class="scroller" id="gc"></div></div>
   <div id="grid" class="grid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="more" style="display:none">Показать ещё</button></div>
 </div></div>
 
@@ -232,11 +232,11 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 
 <footer><div class="container">
   <div class="fg">
-    <div><div class="brand" style="margin-bottom:10px"><img src="/assets/logo.png?v=3" alt="" width="42" height="42"><span>Noise<b>Anime</b></span></div><div class="muted">Смотри аниме онлайн бесплатно в хорошем качестве с русской озвучкой и субтитрами.</div></div>
+    <div><div class="brand" style="margin-bottom:10px"><img src="/assets/logo.png?v=4" alt="Astra Play" width="59" height="36"><span>Astra <b>Play</b></span></div><div class="muted">Смотри аниме, фильмы, дорамы и сериалы онлайн бесплатно в хорошем качестве с русской озвучкой и субтитрами.</div></div>
     <div><h4>Навигация</h4><button class="fl" data-v="home">Главная</button><button class="fl" data-v="catalog">Каталог</button><button class="fl" data-v="top">Топ аниме</button><button class="fl" data-v="schedule">Расписание</button></div>
     <div><h4>Связь</h4><a href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> Telegram основателя — @Noise288</a><a href="https://t.me/Noise288" target="_blank" rel="noopener">Правообладателям</a></div>
   </div>
-  <div class="fine">NoiseAnime не хранит видеоматериалы на собственных серверах. Весь контент предоставляется сторонними плеерами для ознакомительного просмотра. Если вы правообладатель — напишите нам в Telegram, и материал будет удалён.<br>© <span id="yr"></span> NoiseAnime. Сделано с ♥ для фанатов аниме.</div>
+  <div class="fine">Astra Play не хранит видеоматериалы на собственных серверах. Весь контент предоставляется сторонними плеерами для ознакомительного просмотра. Если вы правообладатель — напишите нам в Telegram, и материал будет удалён.<br>© <span id="yr"></span> Astra Play. Сделано с ♥ для фанатов аниме.</div>
 </div></footer>
 
 <nav class="bn" aria-label="Меню"><button data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button id="bmenu"><svg class="i"><use href="#i-menu"/></svg>Меню</button></nav>
@@ -249,7 +249,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const DEFTITLE=document.title,DEFDESC=document.querySelector('meta[name=description]')?.content||"";
 const GENRES=["Экшен","Приключения","Сёнен","Фэнтези","Комедия","Романтика","Драма","Фантастика","Психологическое","Триллер","Повседневность","Сверхъестественное","Спорт","Школа","Музыка","Исторический","Военное","Боевые искусства","Самураи"];
 const MGENRES=["Боевик","Драма","Комедия","Триллер","Ужасы","Фантастика","Фэнтези","Приключения","Детектив","Криминал","Мелодрама","Семейный","Военный","История","Биография","Мюзикл","Вестерн","Спорт","Документальный"];
-const KIND={tv:"Сериал",tv13:"Сериал",tv24:"Сериал",tv48:"Сериал",movie:"Фильм",drama:"Дорама",dramamovie:"Фильм",ova:"OVA",ona:"ONA",special:"Спешл",music:"Клип"};
+const KIND={tv:"Сериал",tv13:"Сериал",tv24:"Сериал",tv48:"Сериал",movie:"Фильм",serial:"Сериал",cartoon:"Мультфильм",drama:"Дорама",dramamovie:"Фильм",ova:"OVA",ona:"ONA",special:"Спешл",music:"Клип"};
 const Y=new Date().getFullYear(),q=$("#q"),grid=$("#grid");
 let view="home",genre="",sort="updated_at",year="",kind="",status="",lp={path:"",next:null,keys:new Set()},current=null,variant=0,slides=[],hi=0,htimer,req=0;
 const apiFull=async p=>{const r=await fetch("/api/"+p),d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw Error(d.error||"Ошибка сервера");return d};
@@ -285,13 +285,14 @@ c.innerHTML=`<img loading="lazy" src="${esc(x.poster)}" alt=""><div><div class="
 c.tabIndex=0;c.setAttribute("role","link");c.setAttribute("aria-label",x.title);const go1=()=>openAnime({sid:x.sid,key:String(x.sid),title:x.title,poster:x.poster});c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go1()}};c.onclick=go1;return c};
 function fill(el,items,mk){el.innerHTML="";(items||[]).forEach(x=>el.appendChild(mk(x)));reveal([...el.children])}
 const skel=n=>'<div class="skel"></div>'.repeat(n);
-const ALL='<section class="sec" id="r-all"><div class="sh"><h2>Все аниме</h2></div><div class="grid" id="hgrid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="hmore" style="display:none">Показать ещё</button></div></section>';
+const HT=[["Всё","kodik/list?all=1&sort=updated_at&limit=100"],["Аниме","kodik/list?sort=updated_at&limit=100"],["Дорамы","kodik/list?drama=1&sort=updated_at&limit=100"],["Фильмы","kodik/list?movies=1&sort=updated_at&limit=100"],["Сериалы","kodik/list?serials=1&sort=updated_at&limit=100"],["Мультфильмы","kodik/list?cartoons=1&sort=updated_at&limit=100"]];
+const ALL='<section class="sec" id="r-all"><div class="sh"><h2>Весь каталог</h2></div><div class="chips" id="htabs" style="margin-bottom:16px">'+HT.map((t,i)=>`<button class="chip${i?"":" active"}">${t[0]}</button>`).join("")+'</div><div class="grid" id="hgrid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="hmore" style="display:none">Показать ещё</button></div></section>';
 const row=(id,t,more)=>`<section class="sec" id="${id}"><div class="sh"><h2>${t}</h2><div class="rtools"><span class="rb"><button class="ib sm" data-sc="-1" data-t="${id}-c" aria-label="Прокрутить назад"><svg class="i"><use href="#i-back"/></svg></button><button class="ib sm" data-sc="1" data-t="${id}-c" aria-label="Прокрутить вперёд"><svg class="i"><use href="#i-arr"/></svg></button></span>${more?`<button class="lnk" data-v="${more}">Смотреть все</button>`:""}</div></div><div class="scroller" id="${id}-c">${skel(7)}</div></section>`;
 
 // ---------- баннер
 function setHero(i){if(!slides.length)return;hi=(i+slides.length)%slides.length;const s=slides[hi],bg=$("#hbg");bg.style.opacity=0;
 setTimeout(()=>{const u=s.shot||s.poster;if(u){bg.src=u;bg.style.opacity=1}else bg.style.opacity=0},180);heroIn();
-if(s.welcome){$("#htag").textContent="NoiseAnime";$("#hh").textContent="Смотри любимое аниме онлайн";$("#hm").innerHTML="";$("#hc").innerHTML="";$("#hd").textContent="В лучшем качестве, с русской озвучкой и новыми сериями каждый день.";$("#hw").onclick=()=>go("catalog");$("#hi").textContent="Расписание";$("#hi").onclick=()=>go("schedule");return}
+if(s.welcome){$("#htag").textContent="Astra Play";$("#hh").textContent="Смотри любимое кино и аниме онлайн";$("#hm").innerHTML="";$("#hc").innerHTML="";$("#hd").textContent="В лучшем качестве, с русской озвучкой и новыми сериями каждый день.";$("#hw").onclick=()=>go("catalog");$("#hi").textContent="Расписание";$("#hi").onclick=()=>go("schedule");return}
 $("#htag").innerHTML=`<svg class="i"><use href="#i-flame"/></svg> В тренде: ${hi+1} из ${slides.length}`;$("#hh").textContent=s.title;
 $("#hm").innerHTML=[s.rating?`<span class="r">★ ${esc(s.rating)}</span>`:"",s.year,KIND[s.kind],s.status==="ongoing"?"Онгоинг":"",s.variants?.length>1?s.variants.length+" "+pl(s.variants.length,"озвучка","озвучки","озвучек"):""].filter(Boolean).map(v=>{v=String(v);return v.startsWith("<")?v:`<span>${esc(v)}</span>`}).join("");
 $("#hc").innerHTML=(s.genres||[]).slice(0,4).map(g=>`<span class="chip">${esc(g)}</span>`).join("");$("#hd").textContent=s.description||"";
@@ -305,7 +306,7 @@ const show=ids=>{["#home","#list","#detail","#comments"].forEach(s=>$(s).style.d
 function setChips(k){const list=k==="movies"?MGENRES:GENRES;$("#gc").innerHTML=`<button class="chip" data-g="">${k==="movies"?"Все жанры":"Все жанры"}</button>`+list.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");$$("#gc .chip").forEach(c=>c.onclick=()=>go(k,c.dataset.g))}
 function setActive(v,g){setTimeout(bounceNav,0);$$("[data-v]").forEach(n=>{if(n.classList.contains("lnk"))return;n.classList.toggle("active",n.dataset.v===v&&!g)});$$("#gc .chip,#dgenres .chip").forEach(c=>c.classList.toggle("active",c.dataset.g===g))}
 const closeDrawer=()=>{$("#drawer").classList.remove("open");$("#authModal").classList.remove("open")};
-async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+row("r-dr","Дорамы","drama")+row("r-mv","Фильмы","movies")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),"kodik/list?sort=updated_at&limit=100");apiFull(hp.st.path).then(d=>{if(my===req)hp.start(d)}).catch(()=>{});
+async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+row("r-dr","Дорамы","drama")+row("r-mv","Фильмы","movies")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),HT[0][1]);const loadTab=i=>{$$("#htabs .chip").forEach((c,k)=>c.classList.toggle("active",k===i));hp.st.path=HT[i][1];$("#hgrid").innerHTML=skel(6);apiFull(HT[i][1]).then(d=>{if(my===req)hp.start(d)}).catch(()=>{$("#hgrid").innerHTML=""})};$$("#htabs .chip").forEach((c,k)=>c.onclick=()=>loadTab(k));loadTab(0);
 const hide=id=>$("#"+id)&&($("#"+id).style.display="none"),ok=()=>my===req;
 const done=(id,items,mk)=>{if(!ok())return;if(!items?.length)return hide(id);fill($("#"+id+"-c"),items,mk)};
 try{const pop=await api("kodik/list?sort=shikimori_rating&limit=24");if(!ok())return;buildHero(pop);done("r-pop",pop.slice(0,14),card)}
@@ -324,8 +325,8 @@ const T={movies:g?"Фильмы: "+g:"Фильмы",drama:"Дорамы",catalog
 $("#lt").textContent=T[v];grid.className=v==="schedule"?"sgrid":"grid";
 if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто. Открой аниме и нажми «В избранное»":"Ты ещё ничего не смотрел"}<br><br><button class="btn p" data-v="catalog">Открыть каталог</button></div>`;return}
 grid.innerHTML=skel(12).replace(/class="skel"/g,'class="skel" style="flex:none"');
-const ds=sort==="shikimori_rating"?"kinopoisk_rating":sort;
-const P={movies:`kodik/list?movies=1&sort=${ds}&limit=100${g?"&genre="+encodeURIComponent(g.toLowerCase()):""}${year?"&year="+year:""}`,drama:`kodik/list?drama=1&sort=${ds}&limit=100${year?"&year="+year:""}`,catalog:`kodik/list?sort=${sort}&limit=100${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
+const srt=r=>sort==="year_asc"?"sort=year&order=asc":"sort="+(sort==="shikimori_rating"?r:sort);
+const P={movies:`kodik/list?movies=1&${srt("kinopoisk_rating")}&limit=100${g?"&genre="+encodeURIComponent(g.toLowerCase()):""}${year?"&year="+year:""}`,drama:`kodik/list?drama=1&${srt("kinopoisk_rating")}&limit=100${year?"&year="+year:""}`,catalog:`kodik/list?${srt("shikimori_rating")}&limit=100${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
 try{const d=await apiFull(P[v]);if(my!==req)return;const items=d.results||[];
 if(v==="schedule")fill(grid,items,sch);else{cp.st.path=P[v];cp.start(d)}
 if(!grid.children.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}
@@ -340,8 +341,8 @@ st.busy=false;btn.textContent="Показать ещё";btn.style.display=st.nex
 btn._more=more;btn.onclick=more;if(IOM)IOM.observe(btn);
 return{st,more,start(d){st.next=d.next;st.keys=new Set();st.empty=0;gridEl.innerHTML="";add(d.results||[]);rewatch()}}}
 const cp=pager(grid,$("#more"),"");
-async function search(){const v=q.value.trim();if(!v)return go("home");const dr=view==="drama",mv=view==="movies";shAdd(v);$("#sdrop").style.display="none";view=dr?"drama":mv?"movies":"catalog";show(["#list"]);$("#more").style.display="none";$("#fb").style.display="none";$("#ftabs").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
-try{const r=await api("kodik/search?title="+encodeURIComponent(v)+(dr?"&drama=1":mv?"&movies=1":""));fill(grid,r,card);if(!r.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}catch(e){grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
+async function search(){const v=q.value.trim();if(!v)return go("home");const dr=view==="drama",mv=view==="movies";shAdd(v);$("#sdrop").style.display="none";view="catalog";show(["#list"]);$("#more").style.display="none";$("#fb").style.display="none";$("#ftabs").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
+try{const r=await api("kodik/search?title="+encodeURIComponent(v)+"&all=1");fill(grid,r,card);if(!r.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}catch(e){grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
 q.addEventListener("keydown",e=>{if(e.key==="Enter"){search();q.blur()}});
 
 // ---------- карточка аниме
@@ -359,7 +360,7 @@ $("#player").innerHTML='<div style="padding:60px;text-align:center;color:#999">�
 if(!x.detail){try{const r=await api("kodik/search?"+(x.sid?"shikimori_id="+x.sid:x.kid?"id="+encodeURIComponent(x.kid):"title="+encodeURIComponent(x.title)));const f=r.find(i=>!x.sid||String(i.sid)===String(x.sid))||r[0];if(!f)throw Error("Не найдено в каталоге");x={...x,...f,poster:f.poster||x.poster,detail:true}}
 catch(e){$("#player").innerHTML=`<div style="padding:40px;text-align:center" class="error">${esc(e.message)}</div>`;return}}
 current=x;variant=0;const sid=x.sid;
-$("#dtitle").textContent=x.title;$("#dposter").src=x.poster||"";document.title="Смотреть "+x.title+" онлайн — NoiseAnime";hit(location.pathname);
+$("#dtitle").textContent=x.title;$("#dposter").src=x.poster||"";document.title="Смотреть "+x.title+" онлайн — Astra Play";hit(location.pathname);
 $("#dmeta").innerHTML=[x.rating&&"★ "+x.rating,x.year,KIND[x.kind],x.status==="ongoing"?"Онгоинг":x.status==="released"?"Вышло":"",x.quality].filter(Boolean).map(v=>`<span class="chip">${esc(v)}</span>`).join("");
 $("#dgen").innerHTML=(x.genres||[]).map(g=>`<button class="chip" data-gg="${esc(g)}">${esc(g)}</button>`).join("");$$("#dgen [data-gg]").forEach(b=>b.onclick=()=>go("catalog",b.dataset.gg));
 $("#ddesc").textContent=x.description||"";favUI();
@@ -391,7 +392,7 @@ function play(url){url=url.startsWith("//")?"https:"+url:url;$("#player").innerH
 $("#gc").innerHTML='<button class="chip active" data-g="">Все жанры</button>'+GENRES.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");
 $("#dgenres").innerHTML=GENRES.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");
 $$("#gc .chip,#dgenres .chip").forEach(c=>c.onclick=()=>go("catalog",c.dataset.g));
-for(let y=Y+1;y>=2000;y--)$("#ys").insertAdjacentHTML("beforeend",`<option>${y}</option>`);
+for(let y=Y+1;y>=1920;y--)$("#ys").insertAdjacentHTML("beforeend",`<option>${y}</option>`);
 $("#ss").value=sort;$("#ss").onchange=e=>{sort=e.target.value;go("catalog",genre)};$("#ks").onchange=e=>{kind=e.target.value;go("catalog",genre)};$("#st").onchange=e=>{status=e.target.value;go("catalog",genre)};$("#ys").onchange=e=>{year=e.target.value;go("catalog",genre)};
 document.addEventListener("click",e=>{const sc=e.target.closest("[data-sc]");if(sc){const s=$("#"+sc.dataset.t);s.scrollBy({left:sc.dataset.sc*s.clientWidth*.85,behavior:"smooth"});return}const b=e.target.closest("[data-v]");if(b&&!b.dataset.g)go(b.dataset.v)});
 $("#brand").onclick=e=>{e.preventDefault();go("home")};$("#bmenu").onclick=()=>$("#drawer").classList.add("open");$("#dov").onclick=closeDrawer;
