@@ -65,6 +65,14 @@ async function kodik(endpoint, params = {}, retry = true) {
 }
 
 // Kodik отдаёт каждую озвучку отдельной записью — склеиваем в одно аниме
+const kindOf = (r) => {
+  const t = r.type || "";
+  if (/movie$|^multi-part/.test(t)) return "dramamovie";
+  if (t === "foreign-serial") return r.mdl_id ? "drama" : "serial";
+  if (/cartoon/.test(t)) return "cartoon";
+  if (/serial$/.test(t)) return "serial";
+  return "";
+};
 function group(results) {
   const map = new Map();
   for (const r of results || []) {
@@ -78,7 +86,7 @@ function group(results) {
       key, sid: r.shikimori_id || md.shikimori_id || null,
       title: md.anime_title || md.title || r.title,
       poster: md.poster_url || md.anime_poster_url || "",
-      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind || (r.type === "foreign-serial" ? "drama" : /movie$|^multi-part/.test(r.type || "") ? "dramamovie" : ""), status: md.anime_status, kid: r.id, kp: r.kinopoisk_id || md.kinopoisk_id || "", imdb: r.imdb_id || md.imdb_id || "", orig: r.title_orig || "",
+      shot: md.screenshots?.[0] || r.screenshots?.[0] || "", kind: md.anime_kind || kindOf(r), status: md.anime_status, kid: r.id, kp: r.kinopoisk_id || md.kinopoisk_id || "", imdb: r.imdb_id || md.imdb_id || "", orig: r.title_orig || "",
       rating: md.shikimori_rating || md.kinopoisk_rating || md.imdb_rating || "",
       genres: md.anime_genres || md.genres || [],
       year: r.year, quality: r.quality, description: md.anime_description || md.description || "",
@@ -97,8 +105,14 @@ app.get("/api/kodik/list", async (req, res) => {
   try {
     const q = req.query;
     const d = await kodik("list", {
-      ...LIST, sort: q.sort || "shikimori_rating", limit: Math.min(+q.limit || 24, 100), year: q.year, next: q.next,
-      ...(q.movies
+      ...LIST, order: q.order === "asc" ? "asc" : "desc", sort: q.sort || "shikimori_rating", limit: Math.min(+q.limit || 24, 100), year: q.year, next: q.next,
+      ...(q.all
+        ? { types: ALLTYPES }
+        : q.serials
+        ? { types: "russian-serial,foreign-serial,documentary-serial" }
+        : q.cartoons
+        ? { types: "foreign-cartoon,russian-cartoon,soviet-cartoon,cartoon-serial" }
+        : q.movies
         ? { types: "foreign-movie,russian-movie,multi-part-film", genres: q.genre }
         : q.drama
           ? { types: "foreign-serial,foreign-movie", has_field: "mdl_id" }
@@ -111,7 +125,7 @@ app.get("/api/kodik/list", async (req, res) => {
 });
 
 app.get("/api/kodik/search", wrap(async (q) => {
-  const p = { types: q.movies ? "foreign-movie,russian-movie,multi-part-film" : q.drama ? "foreign-serial,foreign-movie" : "anime,anime-serial", with_episodes: "true", limit: 50 };
+  const p = { types: q.all ? ALLTYPES : q.movies ? "foreign-movie,russian-movie,multi-part-film" : q.drama ? "foreign-serial,foreign-movie" : "anime,anime-serial", with_episodes: "true", limit: q.all ? 100 : 50 };
   if (q.id) { p.id = q.id; delete p.types; } else if (q.shikimori_id) p.shikimori_id = q.shikimori_id; else p.title = q.title || "";
   const d = await kodik("search", p);
   return group(d.results);
@@ -126,14 +140,15 @@ const verify = () => [["google-site-verification", process.env.GOOGLE_VERIFICATI
   .filter((x) => x[1]).map(([n, v]) => `<meta name="${n}" content="${e(v)}">`).join("");
 function page(req, { title, desc, path: p, img, ld, noscript }) {
   const S = site(req), r = (k, v) => (t) => t.split(k).join(v);
-  return [r("{{TITLE}}", e(title)), r("{{DESC}}", e(desc)), r("{{CANON}}", e(S + p)), r("{{OGIMG}}", e(img || S + "/assets/og.png?v=3")),
+  return [r("{{TITLE}}", e(title)), r("{{DESC}}", e(desc)), r("{{CANON}}", e(S + p)), r("{{OGIMG}}", e(img || S + "/assets/og.png?v=4")),
     r("{{VERIFY}}", verify()), r("{{JSONLD}}", JSON.stringify(ld).replace(/</g, "\\u003c")), r("{{NOSCRIPT}}", noscript || "")]
     .reduce((t, f) => f(t), TPL);
 }
-const HOME_TITLE = "NoiseAnime — смотреть аниме онлайн бесплатно в хорошем качестве";
-const HOME_DESC = "NoiseAnime — аниме онлайн бесплатно: сериалы и фильмы с русской озвучкой и субтитрами, топ аниме, новые серии каждый день.";
+const HOME_TITLE = "Astra Play — смотреть аниме, фильмы и дорамы онлайн бесплатно";
+const HOME_DESC = "Astra Play — аниме, фильмы, дорамы и сериалы онлайн бесплатно: русская озвучка и субтитры, топ, новые серии каждый день.";
 const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t; };
 const LIST = { types: "anime,anime-serial", order: "desc", camrip: "false" };
+const ALLTYPES = "foreign-movie,soviet-cartoon,foreign-cartoon,russian-cartoon,anime,russian-movie,cartoon-serial,documentary-serial,russian-serial,foreign-serial,anime-serial,multi-part-film";
 
 app.get("/", async (req, res) => {
   let list = [];
@@ -141,21 +156,21 @@ app.get("/", async (req, res) => {
   const S = site(req);
   res.type("html").send(page(req, {
     title: HOME_TITLE, desc: HOME_DESC, path: "/",
-    ld: { "@context": "https://schema.org", "@type": "WebSite", name: "NoiseAnime", url: S + "/",
+    ld: { "@context": "https://schema.org", "@type": "WebSite", name: "Astra Play", url: S + "/",
       potentialAction: { "@type": "SearchAction", target: S + "/?q={search_term_string}", "query-input": "required name=search_term_string" } },
-    noscript: `<h1>NoiseAnime — аниме онлайн</h1><p>${e(HOME_DESC)}</p><ul>${list.map((x) => `<li><a href="/anime/${e(x.sid)}">${e(x.title)}</a></li>`).join("")}</ul>`,
+    noscript: `<h1>Astra Play — аниме, фильмы и дорамы онлайн</h1><p>${e(HOME_DESC)}</p><ul>${list.map((x) => `<li><a href="/anime/${e(x.sid)}">${e(x.title)}</a></li>`).join("")}</ul>`,
   }));
 });
 
 app.get("/anime/:sid(\\d+)", async (req, res) => {
   let x = null;
   try { x = group((await kodik("search", { ...LIST, shikimori_id: req.params.sid, limit: 50 })).results)[0]; } catch {}
-  if (!x) return res.status(404).type("html").send(page(req, { title: "Аниме не найдено — NoiseAnime", desc: HOME_DESC, path: "/", ld: { "@context": "https://schema.org", "@type": "WebSite", name: "NoiseAnime" }, noscript: '<h1>Аниме не найдено</h1><a href="/">На главную</a>' }));
+  if (!x) return res.status(404).type("html").send(page(req, { title: "Аниме не найдено — Astra Play", desc: HOME_DESC, path: "/", ld: { "@context": "https://schema.org", "@type": "WebSite", name: "Astra Play" }, noscript: '<h1>Аниме не найдено</h1><a href="/">На главную</a>' }));
   const g = (x.genres || []).slice(0, 4).join(", ");
   const desc = clip(`Смотреть ${x.title} онлайн бесплатно${x.year ? " (" + x.year + ")" : ""}${g ? ". Жанры: " + g : ""}. ${x.description}`, 160);
   const S = site(req), url = `${S}/anime/${x.sid}`;
   res.type("html").send(page(req, {
-    title: `${x.title} — смотреть аниме онлайн | NoiseAnime`, desc, path: `/anime/${x.sid}`, img: x.poster,
+    title: `${x.title} — смотреть аниме онлайн | Astra Play`, desc, path: `/anime/${x.sid}`, img: x.poster,
     ld: { "@context": "https://schema.org", "@type": "TVSeries", name: x.title, url, image: x.poster || undefined,
       description: clip(x.description, 300) || undefined, genre: x.genres?.length ? x.genres : undefined, datePublished: x.year ? String(x.year) : undefined },
     noscript: `<article><h1>${e(x.title)}</h1>${x.poster ? `<img src="${e(x.poster)}" alt="${e(x.title)}" width="200">` : ""}<p>${e(clip(x.description, 600))}</p><p>${e(g)}</p><a href="/">На главную</a></article>`,
@@ -292,9 +307,9 @@ if (DB) {
     id serial primary key, username text not null, username_lc text not null unique,
     pass text not null, fav jsonb not null default '[]', hist jsonb not null default '[]',
     created_at timestamptz not null default now())`)
-    .then(() => { authReady = true; console.log("NoiseAnime: аккаунты включены"); })
-    .catch((e) => console.log("NoiseAnime: ошибка базы данных:", e.message));
-} else console.log("NoiseAnime: аккаунты выключены (нужны DATABASE_URL, SESSION_SECRET от 16 символов и пакет pg)");
+    .then(() => { authReady = true; console.log("Astra Play: аккаунты включены"); })
+    .catch((e) => console.log("Astra Play: ошибка базы данных:", e.message));
+} else console.log("Astra Play: аккаунты выключены (нужны DATABASE_URL, SESSION_SECRET от 16 символов и пакет pg)");
 
 const sign = (t) => crypto.createHmac("sha256", SECRET).update(t).digest("base64url");
 const makeToken = (uid) => { const p = Buffer.from(JSON.stringify({ u: uid, e: Date.now() + 30 * 864e5 })).toString("base64url"); return p + "." + sign(p); };
@@ -384,4 +399,4 @@ app.put("/api/user/data", guard, needUser, async (req, res) => {
 app.get("/index.html", (req, res) => res.redirect(301, "/"));
 
 app.use(express.static(PUB, { index: false, maxAge: "1h" }));
-app.listen(PORT, () => { console.log("NoiseAnime: http://localhost:" + PORT); if (!TOKEN) findToken(); });
+app.listen(PORT, () => { console.log("Astra Play: http://localhost:" + PORT); if (!TOKEN) findToken(); });
