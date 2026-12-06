@@ -65,6 +65,7 @@ h1,h2,.hh,.brand,.dhead h1,.sh :is(h1,h2){font-family:Manrope,Inter,system-ui,sa
 main:focus{outline:none}
 .rtools{display:flex;align-items:center;gap:14px}.rb{display:none;gap:8px}@media(hover:hover) and (pointer:fine){.rb{display:flex}}.ib.sm{width:36px;height:36px}
 @media(pointer:coarse){.chip{min-height:40px}.eps .btn{height:44px}}
+.ib.active{border-color:var(--acc);color:var(--acct)}@media(max-width:1280px){#favNav{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .container{max-width:1440px;margin:0 auto;padding:0 20px}@media(max-width:1500px){.nav .nl .i{display:none}}
 .top{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -146,6 +147,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+<symbol id="i-clap" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9 2-5 4 1-2 4M9 5l4 1-2 3M13 6l4 1-2 2"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="2"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="2"/><rect x="13.500" y="13.500" width="7.500" height="7.500" rx="2"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.500 14.500A2.500 2.500 0 0 0 11 12c0-1.380-.5-2-1-3-1.070-2.140-.22-4.050 2-6 .5 2.500 2 4.900 4 6.500 2 1.600 3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.150.43-2.290 1-3a2.500 2.500 0 0 0 2.500 2.500z"/></symbol>
@@ -168,11 +170,12 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 <header class="top"><div class="container">
   <a class="brand" href="/" id="brand"><img src="/assets/logo.png?v=3" alt="NoiseAnime" width="42" height="42"><span>Noise<b>Anime</b></span></a>
   <nav class="nav" aria-label="Разделы">
-    <button class="nl active" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button class="nl" data-v="drama"><svg class="i"><use href="#i-film"/></svg>Дорамы</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button>
+    <button class="nl active" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание</button><button class="nl" data-v="drama"><svg class="i"><use href="#i-film"/></svg>Дорамы</button><button class="nl" data-v="movies"><svg class="i"><use href="#i-clap"/></svg>Фильмы</button>
   </nav>
   <div class="sw"><svg class="i"><use href="#i-search"/></svg><input id="q" class="search" placeholder="Поиск…" aria-label="Поиск аниме" enterkeyhint="search" autocomplete="off"><div class="sdrop" id="sdrop"></div></div>
   <a class="btn tg" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> <span>@Noise288</span></a>
   <button class="btn" id="loginBtn" style="display:none"></button>
+  <button class="ib" id="favNav" data-v="fav" aria-label="Избранное"><svg class="i"><use href="#i-star"/></svg></button>
   <button class="ib" id="theme" aria-label="Сменить тему"><svg class="i"><use href="#i-moon"/></svg></button>
 </div></header>
 
@@ -193,7 +196,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
   <a class="btn tg" style="width:100%" href="https://t.me/Noise288" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg> Telegram основателя — @Noise288</a>
   <h4>Аккаунт</h4><button class="btn" style="width:100%;display:none" id="loginBtn2"></button>
   <h4>Разделы</h4>
-  <button class="nl" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="drama"><svg class="i"><use href="#i-film"/></svg>Дорамы</button><button class="nl" data-v="season"><svg class="i"><use href="#i-cal"/></svg>Сезон</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание выхода серий</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button class="nl" data-v="hist"><svg class="i"><use href="#i-hist"/></svg>История</button><button class="nl" data-v="comments"><svg class="i"><use href="#i-chat"/></svg>Связь и комментарии</button>
+  <button class="nl" data-v="home"><svg class="i"><use href="#i-home"/></svg>Главная</button><button class="nl" data-v="catalog"><svg class="i"><use href="#i-grid"/></svg>Каталог</button><button class="nl" data-v="top"><svg class="i"><use href="#i-flame"/></svg>Топ аниме</button><button class="nl" data-v="drama"><svg class="i"><use href="#i-film"/></svg>Дорамы</button><button class="nl" data-v="movies"><svg class="i"><use href="#i-clap"/></svg>Фильмы</button><button class="nl" data-v="season"><svg class="i"><use href="#i-cal"/></svg>Сезон</button><button class="nl" data-v="schedule"><svg class="i"><use href="#i-clock"/></svg>Расписание выхода серий</button><button class="nl" data-v="fav"><svg class="i"><use href="#i-star"/></svg>Избранное</button><button class="nl" data-v="hist"><svg class="i"><use href="#i-hist"/></svg>История</button><button class="nl" data-v="comments"><svg class="i"><use href="#i-chat"/></svg>Связь и комментарии</button>
   <h4>Жанры</h4><div class="chips" id="dgenres"></div>
 </div></div>
 
@@ -245,6 +248,7 @@ const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DEFTITLE=document.title,DEFDESC=document.querySelector('meta[name=description]')?.content||"";
 const GENRES=["Экшен","Приключения","Сёнен","Фэнтези","Комедия","Романтика","Драма","Фантастика","Психологическое","Триллер","Повседневность","Сверхъестественное","Спорт","Школа","Музыка","Исторический","Военное","Боевые искусства","Самураи"];
+const MGENRES=["Боевик","Драма","Комедия","Триллер","Ужасы","Фантастика","Фэнтези","Приключения","Детектив","Криминал","Мелодрама","Семейный","Военный","История","Биография","Мюзикл","Вестерн","Спорт","Документальный"];
 const KIND={tv:"Сериал",tv13:"Сериал",tv24:"Сериал",tv48:"Сериал",movie:"Фильм",drama:"Дорама",dramamovie:"Фильм",ova:"OVA",ona:"ONA",special:"Спешл",music:"Клип"};
 const Y=new Date().getFullYear(),q=$("#q"),grid=$("#grid");
 let view="home",genre="",sort="updated_at",year="",kind="",status="",lp={path:"",next:null,keys:new Set()},current=null,variant=0,slides=[],hi=0,htimer,req=0;
@@ -298,9 +302,10 @@ $$("#ht img").forEach(im=>{im.onclick=()=>{setHero(+im.dataset.i);clearInterval(
 
 // ---------- навигация
 const show=ids=>{["#home","#list","#detail","#comments"].forEach(s=>$(s).style.display=ids.includes(s)?"block":"none");pageIn(ids[0])};
+function setChips(k){const list=k==="movies"?MGENRES:GENRES;$("#gc").innerHTML=`<button class="chip" data-g="">${k==="movies"?"Все жанры":"Все жанры"}</button>`+list.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");$$("#gc .chip").forEach(c=>c.onclick=()=>go(k,c.dataset.g))}
 function setActive(v,g){setTimeout(bounceNav,0);$$("[data-v]").forEach(n=>{if(n.classList.contains("lnk"))return;n.classList.toggle("active",n.dataset.v===v&&!g)});$$("#gc .chip,#dgenres .chip").forEach(c=>c.classList.toggle("active",c.dataset.g===g))}
 const closeDrawer=()=>{$("#drawer").classList.remove("open");$("#authModal").classList.remove("open")};
-async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+row("r-dr","Дорамы","drama")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),"kodik/list?sort=updated_at&limit=100");apiFull(hp.st.path).then(d=>{if(my===req)hp.start(d)}).catch(()=>{});
+async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+row("r-dr","Дорамы","drama")+row("r-mv","Фильмы","movies")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),"kodik/list?sort=updated_at&limit=100");apiFull(hp.st.path).then(d=>{if(my===req)hp.start(d)}).catch(()=>{});
 const hide=id=>$("#"+id)&&($("#"+id).style.display="none"),ok=()=>my===req;
 const done=(id,items,mk)=>{if(!ok())return;if(!items?.length)return hide(id);fill($("#"+id+"-c"),items,mk)};
 try{const pop=await api("kodik/list?sort=shikimori_rating&limit=24");if(!ok())return;buildHero(pop);done("r-pop",pop.slice(0,14),card)}
@@ -308,18 +313,19 @@ catch(e){if(!ok())return;buildHero([]);$("#rows").innerHTML=`<div class="empty e
 api("kodik/list?sort=updated_at&limit=14").then(r=>done("r-new",r,card)).catch(()=>hide("r-new"));
 api("kodik/list?sort=shikimori_rating&status=ongoing&limit=14").then(r=>done("r-ong",r,card)).catch(()=>hide("r-ong"));
 api("kodik/list?drama=1&sort=updated_at&limit=14").then(r=>done("r-dr",r,card)).catch(()=>hide("r-dr"));
+api("kodik/list?movies=1&sort=updated_at&limit=14").then(r=>done("r-mv",r,card)).catch(()=>hide("r-mv"));
 api("schedule").then(r=>done("r-sch",r.slice(0,12),sch)).catch(()=>hide("r-sch"))}
 async function go(v,g=""){view=v;genre=g;const my=++req;q.value="";setActive(v,g);closeDrawer();
 if(location.pathname!=="/")history.pushState(null,"","/");document.title=DEFTITLE;$("meta[name=description]").content=DEFDESC;hit("/"+(v==="home"?"":"#"+v));
 if(v==="comments"){show(["#comments"]);scrollTo(0,0);return}
 if(v==="home"){show(["#home"]);scrollTo(0,0);loadHome(my);return}
-show(["#list"]);scrollTo(0,0);$("#more").style.display="none";const dr=v==="drama";$("#fb").style.display=v==="catalog"||dr?"flex":"none";["#gc","#ks","#st"].forEach(s=>$(s).style.display=dr?"none":"");$("#ftabs").style.display=v==="fav"||v==="hist"?"flex":"none";
-const T={drama:"Дорамы",catalog:g||"Каталог аниме",top:"Топ аниме по рейтингу",season:"Сезон "+Y,schedule:"Расписание выхода серий",fav:"Избранное",hist:"История просмотров"};
+show(["#list"]);scrollTo(0,0);$("#more").style.display="none";const dr=v==="drama",mv=v==="movies";$("#fb").style.display=v==="catalog"||dr||mv?"flex":"none";["#ks","#st"].forEach(s=>$(s).style.display=dr||mv?"none":"");$("#gc").style.display=dr?"none":"";if(v==="catalog"||mv){setChips(mv?"movies":"catalog");setActive(v,g)}$("#ftabs").style.display=v==="fav"||v==="hist"?"flex":"none";
+const T={movies:g?"Фильмы: "+g:"Фильмы",drama:"Дорамы",catalog:g||"Каталог аниме",top:"Топ аниме по рейтингу",season:"Сезон "+Y,schedule:"Расписание выхода серий",fav:"Избранное",hist:"История просмотров"};
 $("#lt").textContent=T[v];grid.className=v==="schedule"?"sgrid":"grid";
 if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто. Открой аниме и нажми «В избранное»":"Ты ещё ничего не смотрел"}<br><br><button class="btn p" data-v="catalog">Открыть каталог</button></div>`;return}
 grid.innerHTML=skel(12).replace(/class="skel"/g,'class="skel" style="flex:none"');
 const ds=sort==="shikimori_rating"?"kinopoisk_rating":sort;
-const P={drama:`kodik/list?drama=1&sort=${ds}&limit=100${year?"&year="+year:""}`,catalog:`kodik/list?sort=${sort}&limit=100${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
+const P={movies:`kodik/list?movies=1&sort=${ds}&limit=100${g?"&genre="+encodeURIComponent(g.toLowerCase()):""}${year?"&year="+year:""}`,drama:`kodik/list?drama=1&sort=${ds}&limit=100${year?"&year="+year:""}`,catalog:`kodik/list?sort=${sort}&limit=100${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
 try{const d=await apiFull(P[v]);if(my!==req)return;const items=d.results||[];
 if(v==="schedule")fill(grid,items,sch);else{cp.st.path=P[v];cp.start(d)}
 if(!grid.children.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}
@@ -334,8 +340,8 @@ st.busy=false;btn.textContent="Показать ещё";btn.style.display=st.nex
 btn._more=more;btn.onclick=more;if(IOM)IOM.observe(btn);
 return{st,more,start(d){st.next=d.next;st.keys=new Set();st.empty=0;gridEl.innerHTML="";add(d.results||[]);rewatch()}}}
 const cp=pager(grid,$("#more"),"");
-async function search(){const v=q.value.trim();if(!v)return go("home");const dr=view==="drama";shAdd(v);$("#sdrop").style.display="none";view=dr?"drama":"catalog";show(["#list"]);$("#more").style.display="none";$("#fb").style.display="none";$("#ftabs").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
-try{const r=await api("kodik/search?title="+encodeURIComponent(v)+(dr?"&drama=1":""));fill(grid,r,card);if(!r.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}catch(e){grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
+async function search(){const v=q.value.trim();if(!v)return go("home");const dr=view==="drama",mv=view==="movies";shAdd(v);$("#sdrop").style.display="none";view=dr?"drama":mv?"movies":"catalog";show(["#list"]);$("#more").style.display="none";$("#fb").style.display="none";$("#ftabs").style.display="none";$("#lt").textContent="Поиск: "+v;grid.className="grid";grid.innerHTML=skel(6);
+try{const r=await api("kodik/search?title="+encodeURIComponent(v)+(dr?"&drama=1":mv?"&movies=1":""));fill(grid,r,card);if(!r.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}catch(e){grid.innerHTML=`<div class="empty error">${esc(e.message)}</div>`}}
 q.addEventListener("keydown",e=>{if(e.key==="Enter"){search();q.blur()}});
 
 // ---------- карточка аниме
