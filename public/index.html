@@ -215,7 +215,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}.nav{display:none}.
 <div id="list" class="panel"><div class="container">
   <div class="sh" style="margin-top:22px"><h1 id="lt">Каталог</h1></div>
   <div class="chips" id="ftabs" style="display:none;margin-bottom:16px"><button class="chip" data-v="fav">Избранное</button><button class="chip" data-v="hist">История</button></div>
-  <div class="fbar" id="fb"><select class="sel" id="ss"><option value="shikimori_rating">По рейтингу</option><option value="updated_at">Недавно обновлены</option><option value="year">Сначала новые</option><option value="year_asc">Сначала старые</option></select><select class="sel" id="ys"><option value="">Все годы</option></select><select class="sel" id="ks"><option value="">Все типы</option><option value="tv,tv13,tv24,tv48">Сериалы</option><option value="movie">Фильмы</option><option value="ova">OVA</option><option value="ona">ONA</option><option value="special">Спешлы</option></select><select class="sel" id="st"><option value="">Любой статус</option><option value="ongoing">Онгоинги</option><option value="released">Вышедшие</option><option value="anons">Анонсы</option></select><div class="scroller" id="gc"></div></div>
+  <div class="fbar" id="fb"><select class="sel" id="ts" aria-label="Раздел"><option value="all">Всё</option><option value="anime">Аниме</option><option value="movies">Фильмы</option><option value="drama">Дорамы</option><option value="serials">Сериалы</option><option value="cartoons">Мультфильмы</option></select><select class="sel" id="ss"><option value="shikimori_rating">По рейтингу</option><option value="updated_at">Недавно обновлены</option><option value="year">Сначала новые</option><option value="year_asc">Сначала старые</option></select><select class="sel" id="ys"><option value="">Все годы</option></select><select class="sel" id="ks"><option value="">Все типы</option><option value="tv,tv13,tv24,tv48">Сериалы</option><option value="movie">Фильмы</option><option value="ova">OVA</option><option value="ona">ONA</option><option value="special">Спешлы</option></select><select class="sel" id="st"><option value="">Любой статус</option><option value="ongoing">Онгоинги</option><option value="released">Вышедшие</option><option value="anons">Анонсы</option></select><div class="scroller" id="gc"></div></div>
   <div id="grid" class="grid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="more" style="display:none">Показать ещё</button></div>
 </div></div>
 
@@ -248,10 +248,12 @@ const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DEFTITLE=document.title,DEFDESC=document.querySelector('meta[name=description]')?.content||"";
 const GENRES=["Экшен","Приключения","Сёнен","Фэнтези","Комедия","Романтика","Драма","Фантастика","Психологическое","Триллер","Повседневность","Сверхъестественное","Спорт","Школа","Музыка","Исторический","Военное","Боевые искусства","Самураи"];
-const MGENRES=["Боевик","Драма","Комедия","Триллер","Ужасы","Фантастика","Фэнтези","Приключения","Детектив","Криминал","Мелодрама","Семейный","Военный","История","Биография","Мюзикл","Вестерн","Спорт","Документальный"];
+const MGENRES=["Аниме","Биография","Боевик","Вестерн","Военный","Детектив","Детский","Документальный","Драма","История","Комедия","Короткометражка","Криминал","Мелодрама","Музыка","Мультфильм","Мюзикл","Приключения","Семейный","Спорт","Триллер","Ужасы","Фантастика","Фильм-нуар","Фэнтези"];
+const CT={all:"Весь каталог",anime:"Аниме",movies:"Фильмы",drama:"Дорамы",serials:"Сериалы",cartoons:"Мультфильмы"};
+const CF={all:"all=1",movies:"movies=1",drama:"drama=1",serials:"serials=1",cartoons:"cartoons=1"};
 const KIND={tv:"Сериал",tv13:"Сериал",tv24:"Сериал",tv48:"Сериал",movie:"Фильм",serial:"Сериал",cartoon:"Мультфильм",drama:"Дорама",dramamovie:"Фильм",ova:"OVA",ona:"ONA",special:"Спешл",music:"Клип"};
 const Y=new Date().getFullYear(),q=$("#q"),grid=$("#grid");
-let view="home",genre="",sort="updated_at",year="",kind="",status="",lp={path:"",next:null,keys:new Set()},current=null,variant=0,slides=[],hi=0,htimer,req=0;
+let view="home",ctype="all",genre="",sort="updated_at",year="",kind="",status="",lp={path:"",next:null,keys:new Set()},current=null,variant=0,slides=[],hi=0,htimer,req=0;
 const apiFull=async p=>{const r=await fetch("/api/"+p),d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw Error(d.error||"Ошибка сервера");return d};
 const api=p=>apiFull(p).then(d=>d.results||[]);
 const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
@@ -286,7 +288,7 @@ c.tabIndex=0;c.setAttribute("role","link");c.setAttribute("aria-label",x.title);
 function fill(el,items,mk){el.innerHTML="";(items||[]).forEach(x=>el.appendChild(mk(x)));reveal([...el.children])}
 const skel=n=>'<div class="skel"></div>'.repeat(n);
 const HT=[["Всё","kodik/list?all=1&sort=updated_at&limit=100"],["Аниме","kodik/list?sort=updated_at&limit=100"],["Дорамы","kodik/list?drama=1&sort=updated_at&limit=100"],["Фильмы","kodik/list?movies=1&sort=updated_at&limit=100"],["Сериалы","kodik/list?serials=1&sort=updated_at&limit=100"],["Мультфильмы","kodik/list?cartoons=1&sort=updated_at&limit=100"]];
-const ALL='<section class="sec" id="r-all"><div class="sh"><h2>Весь каталог</h2></div><div class="chips" id="htabs" style="margin-bottom:16px">'+HT.map((t,i)=>`<button class="chip${i?"":" active"}">${t[0]}</button>`).join("")+'</div><div class="grid" id="hgrid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="hmore" style="display:none">Показать ещё</button></div></section>';
+const ALL='<section class="sec" id="r-all"><div class="sh"><h2>Весь каталог</h2><button class="lnk" data-v="catalog">Фильтры: жанры, годы</button></div><div class="chips" id="htabs" style="margin-bottom:16px">'+HT.map((t,i)=>`<button class="chip${i?"":" active"}">${t[0]}</button>`).join("")+'</div><div class="grid" id="hgrid"></div><div style="text-align:center;margin:26px 0"><button class="btn" id="hmore" style="display:none">Показать ещё</button></div></section>';
 const row=(id,t,more)=>`<section class="sec" id="${id}"><div class="sh"><h2>${t}</h2><div class="rtools"><span class="rb"><button class="ib sm" data-sc="-1" data-t="${id}-c" aria-label="Прокрутить назад"><svg class="i"><use href="#i-back"/></svg></button><button class="ib sm" data-sc="1" data-t="${id}-c" aria-label="Прокрутить вперёд"><svg class="i"><use href="#i-arr"/></svg></button></span>${more?`<button class="lnk" data-v="${more}">Смотреть все</button>`:""}</div></div><div class="scroller" id="${id}-c">${skel(7)}</div></section>`;
 
 // ---------- баннер
@@ -303,7 +305,7 @@ $$("#ht img").forEach(im=>{im.onclick=()=>{setHero(+im.dataset.i);clearInterval(
 
 // ---------- навигация
 const show=ids=>{["#home","#list","#detail","#comments"].forEach(s=>$(s).style.display=ids.includes(s)?"block":"none");pageIn(ids[0])};
-function setChips(k){const list=k==="movies"?MGENRES:GENRES;$("#gc").innerHTML=`<button class="chip" data-g="">${k==="movies"?"Все жанры":"Все жанры"}</button>`+list.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");$$("#gc .chip").forEach(c=>c.onclick=()=>go(k,c.dataset.g))}
+function setChips(k){const list=(k==="catalog"&&ctype==="anime")?GENRES:MGENRES;$("#gc").innerHTML='<button class="chip" data-g="">Все жанры</button>'+list.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");$$("#gc .chip").forEach(c=>c.onclick=()=>go(k,c.dataset.g))}
 function setActive(v,g){setTimeout(bounceNav,0);$$("[data-v]").forEach(n=>{if(n.classList.contains("lnk"))return;n.classList.toggle("active",n.dataset.v===v&&!g)});$$("#gc .chip,#dgenres .chip").forEach(c=>c.classList.toggle("active",c.dataset.g===g))}
 const closeDrawer=()=>{$("#drawer").classList.remove("open");$("#authModal").classList.remove("open")};
 async function loadHome(my){$("#rows").innerHTML=row("r-sch","Расписание серий","schedule")+row("r-pop","Популярное аниме","top")+row("r-new","Новые серии","catalog")+row("r-ong","Онгоинги","catalog")+row("r-dr","Дорамы","drama")+row("r-mv","Фильмы","movies")+ALL;reveal($$("#rows .sh"));const hp=pager($("#hgrid"),$("#hmore"),HT[0][1]);const loadTab=i=>{$$("#htabs .chip").forEach((c,k)=>c.classList.toggle("active",k===i));hp.st.path=HT[i][1];$("#hgrid").innerHTML=skel(6);apiFull(HT[i][1]).then(d=>{if(my===req)hp.start(d)}).catch(()=>{$("#hgrid").innerHTML=""})};$$("#htabs .chip").forEach((c,k)=>c.onclick=()=>loadTab(k));loadTab(0);
@@ -320,13 +322,14 @@ async function go(v,g=""){view=v;genre=g;const my=++req;q.value="";setActive(v,g
 if(location.pathname!=="/")history.pushState(null,"","/");document.title=DEFTITLE;$("meta[name=description]").content=DEFDESC;hit("/"+(v==="home"?"":"#"+v));
 if(v==="comments"){show(["#comments"]);scrollTo(0,0);return}
 if(v==="home"){show(["#home"]);scrollTo(0,0);loadHome(my);return}
-show(["#list"]);scrollTo(0,0);$("#more").style.display="none";const dr=v==="drama",mv=v==="movies";$("#fb").style.display=v==="catalog"||dr||mv?"flex":"none";["#ks","#st"].forEach(s=>$(s).style.display=dr||mv?"none":"");$("#gc").style.display=dr?"none":"";if(v==="catalog"||mv){setChips(mv?"movies":"catalog");setActive(v,g)}$("#ftabs").style.display=v==="fav"||v==="hist"?"flex":"none";
-const T={movies:g?"Фильмы: "+g:"Фильмы",drama:"Дорамы",catalog:g||"Каталог аниме",top:"Топ аниме по рейтингу",season:"Сезон "+Y,schedule:"Расписание выхода серий",fav:"Избранное",hist:"История просмотров"};
+show(["#list"]);scrollTo(0,0);$("#more").style.display="none";const dr=v==="drama",mv=v==="movies",cat=v==="catalog",an=cat&&ctype==="anime";$("#fb").style.display=cat||dr||mv?"flex":"none";$("#ts").style.display=cat?"":"none";["#ks","#st"].forEach(s=>$(s).style.display=an?"":"none");$("#gc").style.display="";if(cat||dr||mv){setChips(v);setActive(v,g)}$("#ftabs").style.display=v==="fav"||v==="hist"?"flex":"none";
+const T={movies:g?"Фильмы: "+g:"Фильмы",drama:g?"Дорамы: "+g:"Дорамы",catalog:CT[ctype]+(g?": "+g:""),top:"Топ аниме по рейтингу",season:"Сезон "+Y,schedule:"Расписание выхода серий",fav:"Избранное",hist:"История просмотров"};
 $("#lt").textContent=T[v];grid.className=v==="schedule"?"sgrid":"grid";
 if(v==="fav"||v==="hist"){fill(grid,LS(v,[]),card);if(!LS(v,[]).length)grid.innerHTML=`<div class="empty">${v==="fav"?"Пока пусто. Открой аниме и нажми «В избранное»":"Ты ещё ничего не смотрел"}<br><br><button class="btn p" data-v="catalog">Открыть каталог</button></div>`;return}
 grid.innerHTML=skel(12).replace(/class="skel"/g,'class="skel" style="flex:none"');
 const srt=r=>sort==="year_asc"?"sort=year&order=asc":"sort="+(sort==="shikimori_rating"?r:sort);
-const P={movies:`kodik/list?movies=1&${srt("kinopoisk_rating")}&limit=100${g?"&genre="+encodeURIComponent(g.toLowerCase()):""}${year?"&year="+year:""}`,drama:`kodik/list?drama=1&${srt("kinopoisk_rating")}&limit=100${year?"&year="+year:""}`,catalog:`kodik/list?${srt("shikimori_rating")}&limit=100${g?"&genre="+encodeURIComponent(g):""}${year?"&year="+year:""}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
+const yq=year?"&year="+year:"",gl=g?"&genre="+encodeURIComponent(g.toLowerCase()):"";
+const P={movies:`kodik/list?movies=1&${srt("kinopoisk_rating")}&limit=100${g?"&genre="+encodeURIComponent(g.toLowerCase()):""}${year?"&year="+year:""}`,drama:`kodik/list?drama=1&${srt("kinopoisk_rating")}&limit=100${gl}${yq}`,catalog:ctype==="anime"?`kodik/list?${srt("shikimori_rating")}&limit=100${g?"&genre="+encodeURIComponent(g):""}${yq}${kind?"&kind="+encodeURIComponent(kind):""}${status?"&status="+status:""}`:`kodik/list?${CF[ctype]}&${srt("kinopoisk_rating")}&limit=100${gl}${yq}`,top:"kodik/list?sort=shikimori_rating&limit=100",season:`kodik/list?year=${Y}&sort=shikimori_rating&limit=100`,schedule:"schedule"};
 try{const d=await apiFull(P[v]);if(my!==req)return;const items=d.results||[];
 if(v==="schedule")fill(grid,items,sch);else{cp.st.path=P[v];cp.start(d)}
 if(!grid.children.length)grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название или сбрось фильтры.</div>'}
@@ -391,9 +394,9 @@ function play(url){url=url.startsWith("//")?"https:"+url:url;$("#player").innerH
 // ---------- фильтры, меню, тема
 $("#gc").innerHTML='<button class="chip active" data-g="">Все жанры</button>'+GENRES.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");
 $("#dgenres").innerHTML=GENRES.map(g=>`<button class="chip" data-g="${g}">${g}</button>`).join("");
-$$("#gc .chip,#dgenres .chip").forEach(c=>c.onclick=()=>go("catalog",c.dataset.g));
+$$("#dgenres .chip").forEach(c=>c.onclick=()=>{ctype="anime";$("#ts").value="anime";go("catalog",c.dataset.g)});
 for(let y=Y+1;y>=1920;y--)$("#ys").insertAdjacentHTML("beforeend",`<option>${y}</option>`);
-$("#ss").value=sort;$("#ss").onchange=e=>{sort=e.target.value;go("catalog",genre)};$("#ks").onchange=e=>{kind=e.target.value;go("catalog",genre)};$("#st").onchange=e=>{status=e.target.value;go("catalog",genre)};$("#ys").onchange=e=>{year=e.target.value;go("catalog",genre)};
+$("#ss").value=sort;$("#ts").onchange=e=>{ctype=e.target.value;go("catalog","")};$("#ss").onchange=e=>{sort=e.target.value;go("catalog",genre)};$("#ks").onchange=e=>{kind=e.target.value;go("catalog",genre)};$("#st").onchange=e=>{status=e.target.value;go("catalog",genre)};$("#ys").onchange=e=>{year=e.target.value;go("catalog",genre)};
 document.addEventListener("click",e=>{const sc=e.target.closest("[data-sc]");if(sc){const s=$("#"+sc.dataset.t);s.scrollBy({left:sc.dataset.sc*s.clientWidth*.85,behavior:"smooth"});return}const b=e.target.closest("[data-v]");if(b&&!b.dataset.g)go(b.dataset.v)});
 $("#brand").onclick=e=>{e.preventDefault();go("home")};$("#bmenu").onclick=()=>$("#drawer").classList.add("open");$("#dov").onclick=closeDrawer;
 const applyTheme=t=>{document.documentElement.dataset.theme=t;$("#theme").innerHTML=`<svg class="i"><use href="#i-${t==="light"?"sun":"moon"}"/></svg>`;document.querySelector("meta[name=theme-color]").content=t==="light"?"#ffffff":"#07090d"};
