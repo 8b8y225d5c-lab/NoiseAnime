@@ -107,15 +107,15 @@ app.get("/api/kodik/list", async (req, res) => {
     const d = await kodik("list", {
       ...LIST, order: q.order === "asc" ? "asc" : "desc", sort: q.sort || "shikimori_rating", limit: Math.min(+q.limit || 24, 100), year: q.year, next: q.next,
       ...(q.all
-        ? { types: ALLTYPES }
+        ? { types: ALLTYPES, genres: q.genre }
         : q.serials
-        ? { types: "russian-serial,foreign-serial,documentary-serial" }
+        ? { types: "russian-serial,foreign-serial,documentary-serial", genres: q.genre }
         : q.cartoons
-        ? { types: "foreign-cartoon,russian-cartoon,soviet-cartoon,cartoon-serial" }
+        ? { types: "foreign-cartoon,russian-cartoon,soviet-cartoon,cartoon-serial", genres: q.genre }
         : q.movies
         ? { types: "foreign-movie,russian-movie,multi-part-film", genres: q.genre }
         : q.drama
-          ? { types: "foreign-serial,foreign-movie", has_field: "mdl_id" }
+          ? { types: "foreign-serial,foreign-movie", has_field: "mdl_id", genres: q.genre }
           : { anime_genres: q.genre, anime_status: q.status, anime_kind: q.kind }),
     });
     let next = null;
