@@ -126,9 +126,15 @@ app.get("/api/kodik/list", async (req, res) => {
 
 app.get("/api/kodik/search", wrap(async (q) => {
   const p = { types: q.all ? ALLTYPES : q.movies ? "foreign-movie,russian-movie,multi-part-film" : q.drama ? "foreign-serial,foreign-movie" : "anime,anime-serial", with_episodes: "true", limit: q.all ? 100 : 50 };
+  if (q.n) p.with_episodes = "false";
   if (q.id) { p.id = q.id; delete p.types; } else if (q.shikimori_id) p.shikimori_id = q.shikimori_id; else p.title = q.title || "";
-  const d = await kodik("search", p);
-  return group(d.results);
+  let res = (await kodik("search", p)).results || [];
+  // поиск и по оригинальному (английскому) названию
+  if (q.all && q.title && !q.id && !q.shikimori_id) {
+    try { res = [...res, ...((await kodik("search", { ...p, title: undefined, title_orig: q.title })).results || [])]; } catch {}
+  }
+  const out = group(res);
+  return q.n ? out.slice(0, Math.min(+q.n || 6, 12)) : out;
 }));
 
 
